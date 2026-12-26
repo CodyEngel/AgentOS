@@ -1,0 +1,11 @@
+[alias]
+xtask = "run --quiet --locked --package xtask --"
+
+# Cargo ignores releases younger than this when it picks a version, so a
+# hijacked release has time to be noticed. Versions already in Cargo.lock are
+# not checked again, so always update the lock file from inside this repository.
+[registry]
+global-min-publish-age = "7 days"
+
+[resolver]
+incompatible-publish-age = "deny"

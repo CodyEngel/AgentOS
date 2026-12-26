@@ -1,0 +1,30 @@
+# Rules for third-party crates, checked by `cargo xtask check dependencies`.
+
+[advisories]
+unmaintained = "all"
+yanked = "deny"
+
+[licenses]
+# Every license here is compatible with GPL-3.0. Adding one is a licensing
+# decision, so confirm its compatibility first.
+allow = [
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "GPL-3.0-only",
+    "ISC",
+    "MIT",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Zlib",
+]
+unused-allowed-license = "allow"
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-git = "deny"
+unknown-registry = "deny"
