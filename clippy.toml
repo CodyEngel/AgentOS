@@ -1,0 +1,8 @@
+# Names that Clippy would otherwise take for code.
+doc-valid-idents = ["AgentOS", ".."]
+
+# A test should stop at the first surprise, so tests may panic.
+allow-expect-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-panic-in-tests = true
+allow-unwrap-in-tests = true
