@@ -1,0 +1,28 @@
+schema: agentos
+skillsScope: project
+
+# Given to agents whenever they write a proposal, spec, design, ADR or task list.
+context: |
+  AGENTS.md has the rules for changing this repository, and docs/architecture.md
+  says which crate a piece of code belongs in.
+  Accepted decisions are in openspec/adrs/. A change follows them or replaces one
+  openly with a new ADR.
+  This repository is public. Keep credentials, private project names and personal
+  details out of every artifact.
+
+rules:
+  proposal:
+    - Every pull request needs a change, small fixes included. Keep the proposal for a small fix to a few lines.
+    - A bug fix adds or corrects the scenario that would have caught the bug.
+    - Only a change that alters no behavior, such as a refactor or a documentation edit, sets `skip_specs: true` in its .openspec.yaml, and the proposal says why.
+  specs:
+    - Describe behavior that a person, an agent or another crate can observe. Leave crate, table and function names to design.md.
+  tasks:
+    - Each task group is small enough for one pull request, and ticking its tasks is part of that pull request.
+
+operations:
+  archive:
+    guidance:
+      - Move each file in the change's adrs/ folder to openspec/adrs/, set its status to Accepted, and remove the empty folder.
+      - When a moved ADR replaces an older one, set the older one's status to "Superseded by" with a link to the new one.
+      - Run `cargo xtask check specs` after archiving. It fails if an ADR was left behind.

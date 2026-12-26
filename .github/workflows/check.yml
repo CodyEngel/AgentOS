@@ -20,6 +20,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # A pull request is checked out as a merge commit, and the check
+          # compares it with its first parent, the tip of main.
+          fetch-depth: 2
 
       - name: Install the Rust version in rust-toolchain.toml
         run: rustup toolchain install
@@ -36,4 +39,18 @@ jobs:
           tar --extract --gzip --file "$RUNNER_TEMP/$name.tar.gz" --directory "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/$name" >> "$GITHUB_PATH"
 
+      - name: Install OpenSpec
+        env:
+          VERSION: 2.4.1
+          SHA256: 2eda46e7945b2cd046012e51077884f9f70d769ffc11caba5b29b408c2e2a1c0
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/openspec.tar.gz" \
+            "https://github.com/Fission-AI/OpenSpec/releases/download/v$VERSION/openspec-linux-x64.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/openspec.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/openspec"
+          tar --extract --gzip --file "$RUNNER_TEMP/openspec.tar.gz" --directory "$RUNNER_TEMP/openspec"
+          echo "$RUNNER_TEMP/openspec" >> "$GITHUB_PATH"
+
       - run: cargo xtask check
+        env:
+          CHECK_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}

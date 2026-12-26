@@ -5,7 +5,7 @@ use std::error::Error;
 use std::path::Path;
 use std::process::Command;
 
-use crate::layers;
+use crate::{layers, specs};
 
 type Outcome = Result<(), Box<dyn Error>>;
 
@@ -23,6 +23,10 @@ const STEPS: &[Step] = &[
     Step {
         name: "layers",
         run: check_layers,
+    },
+    Step {
+        name: "specs",
+        run: check_specs,
     },
     Step {
         name: "lint",
@@ -96,6 +100,34 @@ pub(crate) fn step_names() -> String {
 
 fn check_layers() -> Outcome {
     let problems = layers::check(workspace_root()?)?;
+    if problems.is_empty() {
+        Ok(())
+    } else {
+        Err(problems.join("\n").into())
+    }
+}
+
+fn check_specs() -> Outcome {
+    let root = workspace_root()?;
+    if Command::new("openspec").arg("--version").output().is_err() {
+        return Err("OpenSpec is missing. AGENTS.md says how to install it.".into());
+    }
+
+    let mut problems = specs::check(root)?;
+    for arguments in [
+        &["schema", "validate", "agentos"][..],
+        &["validate", "--all", "--strict", "--no-interactive"],
+        &["validate", "--archived", "--no-interactive"],
+    ] {
+        let mut command = Command::new("openspec");
+        command
+            .args(arguments)
+            .current_dir(root)
+            .env("OPENSPEC_TELEMETRY", "0");
+        if let Err(error) = finish(command) {
+            problems.push(format!("openspec {}: {error}", arguments.join(" ")));
+        }
+    }
     if problems.is_empty() {
         Ok(())
     } else {

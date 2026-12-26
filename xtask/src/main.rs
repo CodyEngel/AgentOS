@@ -2,6 +2,7 @@
 
 mod check;
 mod layers;
+mod specs;
 
 use std::env;
 use std::process::ExitCode;
