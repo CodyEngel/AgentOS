@@ -8,10 +8,11 @@ AgentOS will be a self-hosted place to run companies and projects with AI agents
 
 ## Build it
 
-You need [rustup](https://rustup.rs) and [cargo-deny](https://github.com/EmbarkStudios/cargo-deny). rustup installs the right Rust version by itself.
+You need [rustup](https://rustup.rs), [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) and [OpenSpec](https://github.com/Fission-AI/OpenSpec), which also installs [without Node](https://github.com/Fission-AI/OpenSpec/releases/tag/v2.4.1). rustup installs the right Rust version by itself.
 
 ```sh
 cargo install --locked cargo-deny
+npm install -g @fission-ai/openspec@2.4.1
 cargo xtask check
 ```
 
@@ -20,8 +21,9 @@ cargo xtask check
 ## Find your way around
 
 - [Architecture](docs/architecture.md): the crates and how they fit together
+- [Specs](openspec/specs) and [decisions](openspec/adrs): what AgentOS must do, and why it is built this way
 - [AGENTS.md](AGENTS.md): how to make a change, for agents and people
 
 ## License
 
-[GPL-3.0-only](LICENSE)
+[GPL-3.0-only](LICENSE). The files in `.agents/skills` and `openspec/schemas` come from OpenSpec, under its [MIT license](openspec/schemas/agentos/LICENSE).

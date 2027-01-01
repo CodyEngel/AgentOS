@@ -1,5 +1,5 @@
 # Names that Clippy would otherwise take for code.
-doc-valid-idents = ["AgentOS", ".."]
+doc-valid-idents = ["AgentOS", "OpenSpec", ".."]
 
 # A test should stop at the first surprise, so tests may panic.
 allow-expect-in-tests = true
