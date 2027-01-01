@@ -1,6 +1,6 @@
 # Tasks
 
-Each group is one pull request, in this order.
+The groups are built in this order, in the pull request that proposes this change, once the proposal is reviewed. The change is archived there before it merges.
 
 ## 1. Core types and rules
 
